@@ -1,0 +1,310 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  /* Light theme (fallback) */
+  --background: #ffffff;
+  --foreground: #171717;
+  --card: #ffffff;
+  --card-foreground: #171717;
+  --popover: #ffffff;
+  --popover-foreground: #171717;
+  --primary: #4F8BFF;
+  --primary-foreground: #ffffff;
+  --secondary: #14B8A6;
+  --secondary-foreground: #ffffff;
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
+  --accent: #f1f5f9;
+  --accent-foreground: #171717;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #e2e8f0;
+  --input: #e2e8f0;
+  --ring: #4F8BFF;
+  --radius: 1rem;
+}
+
+.dark {
+  /* Dark theme (default) */
+  --background: #0B0F1A;
+  --foreground: #f8fafc;
+  --card: #0F1629;
+  --card-foreground: #f8fafc;
+  --popover: #0F1629;
+  --popover-foreground: #f8fafc;
+  --primary: #4F8BFF;
+  --primary-foreground: #ffffff;
+  --secondary: #14B8A6;
+  --secondary-foreground: #ffffff;
+  --muted: #1E293B;
+  --muted-foreground: #64748b;
+  --accent: #1A2332;
+  --accent-foreground: #f8fafc;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #1E293B;
+  --input: #1E293B;
+  --ring: #4F8BFF;
+}
+
+* {
+  @apply border-border;
+}
+
+body {
+  @apply bg-background text-foreground font-sans;
+  font-feature-settings: "rlig" 1, "calt" 1;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* Glassmorphism utilities */
+.glass {
+  @apply bg-white bg-opacity-10 backdrop-blur-md border border-white border-opacity-20;
+}
+
+.glass-dark {
+  @apply bg-black bg-opacity-20 backdrop-blur-md border border-white border-opacity-10;
+}
+
+.glass-card {
+  @apply bg-card bg-opacity-80 backdrop-blur-lg border border-border border-opacity-50 shadow-lg;
+}
+
+/* Focus styles with glow */
+.focus-glow:focus {
+  @apply outline-none ring-2 ring-blue-500 ring-offset-2 ring-offset-background shadow-lg;
+}
+
+.focus-glow:focus-visible {
+  @apply outline-none ring-2 ring-blue-500 ring-offset-2 ring-offset-background shadow-lg;
+}
+
+/* Button styles */
+.btn-primary {
+  @apply bg-blue-500 hover:bg-blue-600 text-white font-medium px-4 py-2 rounded-2xl transition-all duration-200 focus-glow shadow-md hover:shadow-lg active:scale-95;
+}
+
+.btn-secondary {
+  @apply bg-teal-500 hover:bg-teal-600 text-white font-medium px-4 py-2 rounded-2xl transition-all duration-200 focus-glow shadow-md hover:shadow-lg active:scale-95;
+}
+
+.btn-success {
+  @apply bg-green-500 hover:bg-green-600 text-white font-medium px-4 py-2 rounded-2xl transition-all duration-200 focus-glow shadow-md hover:shadow-lg active:scale-95;
+}
+
+.btn-warning {
+  @apply bg-yellow-500 hover:bg-yellow-600 text-white font-medium px-4 py-2 rounded-2xl transition-all duration-200 focus-glow shadow-md hover:shadow-lg active:scale-95;
+}
+
+.btn-error {
+  @apply bg-red-500 hover:bg-red-600 text-white font-medium px-4 py-2 rounded-2xl transition-all duration-200 focus-glow shadow-md hover:shadow-lg active:scale-95;
+}
+
+.btn-ghost {
+  @apply bg-transparent hover:bg-gray-100 dark:hover:bg-gray-800 text-foreground font-medium px-4 py-2 rounded-2xl transition-all duration-200 focus-glow hover:shadow-md;
+}
+
+/* POS specific button sizes */
+.btn-pos {
+  @apply h-14 px-6 text-lg font-semibold;
+}
+
+.btn-pos-xl {
+  @apply h-16 px-8 text-xl font-bold;
+}
+
+/* Card styles */
+.card {
+  @apply bg-card text-card-foreground rounded-2xl border shadow-md transition-all duration-200 hover:shadow-lg;
+}
+
+.card-glow {
+  @apply bg-card text-card-foreground rounded-2xl border shadow-lg transition-all duration-200 hover:shadow-xl;
+}
+
+.card-glass {
+  @apply glass-card rounded-2xl transition-all duration-200 hover:shadow-xl;
+}
+
+/* Input styles */
+.input {
+  @apply bg-background border border-input text-foreground rounded-2xl px-3 py-2 text-base transition-all duration-200 focus-glow placeholder:text-muted-foreground;
+}
+
+.input-pos {
+  @apply text-lg px-4 py-3;
+}
+
+.input-xl {
+  @apply text-xl px-6 py-4;
+}
+
+/* Badge styles */
+.badge {
+  @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+}
+
+.badge-success {
+  @apply bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200;
+}
+
+.badge-warning {
+  @apply bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200;
+}
+
+.badge-error {
+  @apply bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200;
+}
+
+.badge-primary {
+  @apply bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200;
+}
+
+/* Skeleton loading */
+.skeleton {
+  @apply animate-pulse bg-gray-200 dark:bg-gray-700 rounded;
+}
+
+.skeleton-text {
+  @apply skeleton h-4 w-full;
+}
+
+.skeleton-circle {
+  @apply skeleton h-10 w-10 rounded-full;
+}
+
+/* Scrollbar styles */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-100 dark:bg-gray-800;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-300 dark:bg-gray-600 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-400 dark:bg-gray-500;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Mobile-first responsive utilities */
+@media (max-width: 640px) {
+  .btn-pos {
+    @apply h-12 px-4 text-base;
+  }
+  
+  .btn-pos-xl {
+    @apply h-14 px-6 text-lg;
+  }
+  
+  .input-pos {
+    @apply text-base px-3 py-2;
+  }
+  
+  .input-xl {
+    @apply text-lg px-4 py-3;
+  }
+}
+
+/* Command palette overlay */
+.command-palette-overlay {
+  @apply fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm z-50;
+}
+
+.command-palette {
+  @apply fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full max-w-2xl bg-card border border-border rounded-2xl shadow-xl z-50;
+}
+
+/* Toast notifications */
+.toast {
+  @apply fixed bottom-4 right-4 bg-card border border-border rounded-2xl shadow-lg p-4 z-50;
+}
+
+.toast-success {
+  @apply border-green-500 shadow-green-500/20;
+}
+
+.toast-error {
+  @apply border-red-500 shadow-red-500/20;
+}
+
+.toast-warning {
+  @apply border-yellow-500 shadow-yellow-500/20;
+}
+
+/* POS specific styles */
+.pos-layout {
+  @apply h-screen flex bg-background;
+}
+
+.pos-sidebar {
+  @apply w-80 bg-card border-r border-border flex flex-col;
+}
+
+.pos-main {
+  @apply flex-1 flex flex-col;
+}
+
+.pos-cart {
+  @apply w-96 bg-card border-l border-border flex flex-col;
+}
+
+.pos-total {
+  @apply text-2xl font-bold text-blue-500;
+}
+
+.pos-total-bs {
+  @apply text-xl font-semibold text-muted-foreground;
+}
+
+/* Product grid */
+.product-grid {
+  @apply grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 p-4;
+}
+
+.product-card {
+  @apply card cursor-pointer transition-all duration-200 hover:shadow-lg hover:scale-105 active:scale-95;
+}
+
+/* Loading states */
+.loading-overlay {
+  @apply absolute inset-0 bg-background bg-opacity-80 backdrop-blur-sm flex items-center justify-center z-50;
+}
+
+.loading-spinner {
+  @apply animate-spin rounded-full h-8 w-8 border-2 border-blue-500 border-t-transparent;
+}
+
+/* Focus management for accessibility */
+.focus-visible {
+  @apply focus-glow;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .card {
+    @apply border-2;
+  }
+  
+  .btn-primary {
+    @apply border-2 border-blue-500;
+  }
+}
+
